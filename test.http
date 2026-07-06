@@ -1,0 +1,51 @@
+### Register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Vinayak",
+  "email": "vinayak@smarthire.com",
+  "password": "test123",
+  "role": "ADMIN"
+}
+
+### Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "vinayak@smarthire.com",
+  "password": "test123"
+}
+
+### Create Batch (use the token from your login response)
+POST http://localhost:8080/api/batches
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+
+{
+  "batchName": "January Onboarding",
+  "startDate": "2026-01-15",
+  "managerId": 1
+}
+
+### Create Task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+
+{
+  "title": "Complete onboarding docs",
+  "description": "Fill in all HR forms",
+  "dueDate": "2026-01-20",
+  "assignedToId": 1,
+  "batchId": 1
+}
+
+### Update Task Status
+PATCH http://localhost:8080/api/tasks/1/status?status=IN_PROGRESS
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+
+### Get All Tasks
+GET http://localhost:8080/api/tasks
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
