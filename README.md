@@ -142,13 +142,11 @@ cd smarthire
 
 ---
 
-## What's coming next
+## Live deployment
 
-- Global exception handler with consistent JSON error envelope (`@ControllerAdvice`)
-- Role-based access control (`@PreAuthorize` — ADMIN/MANAGER/EMPLOYEE restrictions per endpoint)
-- Custom JPQL query for overdue task detection (`GET /api/tasks/overdue`)
-- Environment-separated `application.properties` profiles (dev H2 / prod MySQL)
-- Deployment to Railway.app with MySQL plugin
+**Base URL:** https://smarthire-production-9543.up.railway.app
+
+Deployed on Railway.app with MySQL. All endpoints live and tested.
 
 ---
 
