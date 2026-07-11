@@ -70,6 +70,8 @@ Database (H2 / MySQL)
 ---
 
 ## Project structure
+
+```
 src/main/java/com/smarthire/
 ├── controller/
 │   ├── AuthController.java
@@ -87,8 +89,8 @@ src/main/java/com/smarthire/
 │   ├── User.java
 │   ├── OnboardingBatch.java
 │   ├── Task.java
-│   ├── Role.java          (ADMIN, MANAGER, EMPLOYEE)
-│   └── TaskStatus.java    (PENDING, IN_PROGRESS, DONE)
+│   ├── Role.java
+│   └── TaskStatus.java
 ├── dto/
 │   ├── RegisterRequest.java
 │   ├── LoginRequest.java
@@ -103,8 +105,11 @@ src/main/java/com/smarthire/
 │   ├── CustomUserDetailsService.java
 │   └── SecurityConfig.java
 └── exception/
-└── ResourceNotFoundException.java
-
+    ├── ResourceNotFoundException.java
+    ├── UnauthorizedAccessException.java
+    ├── GlobalExceptionHandler.java
+    └── ErrorResponse.java
+```
 ---
 
 ## Getting started
