@@ -77,3 +77,14 @@ Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb
 ### Get overdue tasks
 GET http://localhost:8080/api/tasks/overdue
 Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTQ5MTYsImV4cCI6MTc4Mzg4MTMxNn0.YkLhUzjD8D5So84j1flXzK5M1LoMiyjR_Vh9PHNL5dgbpQvQrJQbuv98YenbUXO7
+
+### Register on prod
+POST https://smarthire-production-9543.up.railway.app/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Vinayak",
+  "email": "vinayak@smarthire.com",
+  "password": "test123",
+  "role": "ADMIN"
+}
