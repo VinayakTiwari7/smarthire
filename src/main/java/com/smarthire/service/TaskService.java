@@ -56,7 +56,12 @@ public class TaskService {
                 .map(this::mapToResponse)
                 .toList();
     }
-
+    public List<TaskResponse> getOverdueTasks() {
+        return taskRepository.findOverdueTasks()
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
     public TaskResponse updateTaskStatus(Long id, TaskStatus newStatus) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(

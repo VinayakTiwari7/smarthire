@@ -21,7 +21,7 @@ Content-Type: application/json
 ### Create Batch (use the token from your login response)
 POST http://localhost:8080/api/batches
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTQ5MTYsImV4cCI6MTc4Mzg4MTMxNn0.YkLhUzjD8D5So84j1flXzK5M1LoMiyjR_Vh9PHNL5dgbpQvQrJQbuv98YenbUXO7
 
 {
   "batchName": "January Onboarding",
@@ -32,7 +32,7 @@ Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb
 ### Create Task
 POST http://localhost:8080/api/tasks
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTQ5MTYsImV4cCI6MTc4Mzg4MTMxNn0.YkLhUzjD8D5So84j1flXzK5M1LoMiyjR_Vh9PHNL5dgbpQvQrJQbuv98YenbUXO7
 
 {
   "title": "Complete onboarding docs",
@@ -44,8 +44,36 @@ Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb
 
 ### Update Task Status
 PATCH http://localhost:8080/api/tasks/1/status?status=IN_PROGRESS
-Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTM4NjMsImV4cCI6MTc4Mzg4MDI2M30._aEBPgfuePwnFGZamcuzXElyDXb4Ub0kyT2mJScId4W4dk1wKHZjHa1VcRP8lpuN
 
 ### Get All Tasks
 GET http://localhost:8080/api/tasks
-Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODMxNzI4MDIsImV4cCI6MTc4MzI1OTIwMn0._gpJdKOF43qryu7zHJ_twDB-K2t-eCO_k2OzsnyRgoHGM6qdt4WzVXf1YXWooSW6
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTM4NjMsImV4cCI6MTc4Mzg4MDI2M30._aEBPgfuePwnFGZamcuzXElyDXb4Ub0kyT2mJScId4W4dk1wKHZjHa1VcRP8lpuN
+
+### Test 404 — task that doesn't exist
+GET http://localhost:8080/api/tasks/999
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTM4NjMsImV4cCI6MTc4Mzg4MDI2M30._aEBPgfuePwnFGZamcuzXElyDXb4Ub0kyT2mJScId4W4dk1wKHZjHa1VcRP8lpuN
+
+### Test 400 — missing required fields
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTM4NjMsImV4cCI6MTc4Mzg4MDI2M30._aEBPgfuePwnFGZamcuzXElyDXb4Ub0kyT2mJScId4W4dk1wKHZjHa1VcRP8lpuN
+
+{}
+
+### Create overdue task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTQ5MTYsImV4cCI6MTc4Mzg4MTMxNn0.YkLhUzjD8D5So84j1flXzK5M1LoMiyjR_Vh9PHNL5dgbpQvQrJQbuv98YenbUXO7
+
+{
+  "title": "Overdue task",
+  "description": "This task is past due",
+  "dueDate": "2025-01-01",
+  "assignedToId": 1,
+  "batchId": 1
+}
+
+### Get overdue tasks
+GET http://localhost:8080/api/tasks/overdue
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ2aW5heWFrQHNtYXJ0aGlyZS5jb20iLCJpYXQiOjE3ODM3OTQ5MTYsImV4cCI6MTc4Mzg4MTMxNn0.YkLhUzjD8D5So84j1flXzK5M1LoMiyjR_Vh9PHNL5dgbpQvQrJQbuv98YenbUXO7
