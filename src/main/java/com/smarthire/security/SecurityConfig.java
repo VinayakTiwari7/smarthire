@@ -73,7 +73,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOriginPatterns(List.of(
                 "http://localhost:5173",
-                "https://smarthire-frontend*.vercel.app",
+                "https://smarthire-frontend-sooty.vercel.app/",
                 "https://*.vercel.app"
         ));
         config.setAllowedMethods(List.of(
