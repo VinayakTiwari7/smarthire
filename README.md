@@ -1,19 +1,29 @@
-# SmartHire — Employee Onboarding & Task Tracker API
+# SmartHire — Employee Onboarding & Task Tracker
 
-A production-structured REST API for managing employee onboarding batches and task assignment, built with Java 17 and Spring Boot 3.
+A full-stack employee onboarding platform with a Spring Boot REST API backend and React frontend. Admins create onboarding batches, managers assign tasks to employees, and employees track their task status — all secured with JWT authentication and role-based access control.
 
-![Build](https://img.shields.io/badge/build-passing-brightgreen) ![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-green) ![JWT](https://img.shields.io/badge/Auth-JWT-blue)
+![Build](https://img.shields.io/badge/build-passing-brightgreen) ![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-green) ![React](https://img.shields.io/badge/React-18-blue) ![JWT](https://img.shields.io/badge/Auth-JWT-purple)
+
+---
+
+## Live
+
+| Service | URL |
+|---|---|
+| Frontend | https://smarthire-frontend.vercel.app *(deploying)* |
+| Backend API | https://smarthire-production-9543.up.railway.app |
 
 ---
 
 ## Overview
 
-SmartHire is a stateless REST API that handles employee onboarding workflows. Admins create onboarding batches, managers assign tasks to employees, and employees track their task status. Every endpoint is secured with JWT authentication and role-based access control.
+SmartHire is a stateless REST API backed by a React SPA. Admins create onboarding batches and manage users. Managers assign tasks with due dates to employees within a batch. Employees update task status. Overdue tasks are surfaced automatically via a custom JPQL query. The frontend enforces role-based UI — admins see create/delete buttons, employees see read-only views with status update dropdowns.
 
 ---
 
 ## Tech stack
 
+### Backend
 | Technology | Version | Purpose |
 |---|---|---|
 | Java | 17 | Core language |
@@ -26,132 +36,197 @@ SmartHire is a stateless REST API that handles employee onboarding workflows. Ad
 | H2 | 2.2.x | In-memory dev/test database |
 | Lombok | 1.18.34 | Boilerplate reduction |
 | Maven | 3.x | Build & dependency management |
+| Railway.app | — | Cloud deployment + MySQL plugin |
+
+### Frontend
+| Technology | Version | Purpose |
+|---|---|---|
+| React | 18 | UI framework |
+| Vite | 5.x | Build tool & dev server |
+| React Router | v6 | Client-side routing |
+| Axios | — | HTTP client with interceptors |
+| TailwindCSS | 4.x | Utility-first styling |
+| Vercel | — | Frontend hosting |
 
 ---
 
 ## Architecture
 
-The project follows strict layered architecture — controllers handle HTTP concerns only, services own all business logic, and repositories handle all database interaction. Entities are never exposed directly; every response goes through a DTO.
+### Backend — layered architecture
+Controllers handle HTTP only. Services own all business logic. Repositories handle all database interaction. Entities are never returned directly — every response goes through a DTO record.
+
 Client Request
 │
 ▼
-JwtAuthenticationFilter   ← validates Bearer token on every request
+JwtAuthenticationFilter ← validates Bearer token on every request
 │
 ▼
-Controller Layer          ← routes HTTP, validates input (@Valid)
+Controller Layer ← routes HTTP, validates input (@Valid)
 │
 ▼
-Service Layer             ← business logic, entity↔DTO mapping
+Service Layer ← business logic, entity ↔ DTO mapping
 │
 ▼
-Repository Layer          ← Spring Data JPA interfaces
+Repository Layer ← Spring Data JPA interfaces
 │
 ▼
-Database (H2 / MySQL)
+Database (H2 dev / MySQL prod)
+
+
+### Frontend — React SPA
+
+AuthContext (JWT + role state)
+│
+▼
+PrivateRoute → redirects to /login if unauthenticated
+│
+├── /dashboard → stat cards (batches, tasks, overdue)
+├── /batches → table + create/delete modal (ADMIN)
+└── /tasks → table + status badges + overdue highlight
++ status dropdown + create/delete (ADMIN/MANAGER)
+
 
 ---
 
 ## API endpoints
 
-| Method | Endpoint | Auth required | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | No | Register a new user |
-| POST | `/api/auth/login` | No | Login, returns JWT |
-| POST | `/api/batches` | Yes | Create onboarding batch |
-| GET | `/api/batches` | Yes | Get all batches |
-| GET | `/api/batches/{id}` | Yes | Get batch by ID |
-| DELETE | `/api/batches/{id}` | Yes | Delete batch |
-| POST | `/api/tasks` | Yes | Create and assign task |
-| GET | `/api/tasks` | Yes | Get all tasks |
-| GET | `/api/tasks/{id}` | Yes | Get task by ID |
-| PATCH | `/api/tasks/{id}/status` | Yes | Update task status |
-| DELETE | `/api/tasks/{id}` | Yes | Delete task |
+| Method | Endpoint | Auth | Role | Description |
+|---|---|---|---|---|
+| POST | `/api/auth/register` | No | Public | Register a new user |
+| POST | `/api/auth/login` | No | Public | Login, returns JWT |
+| POST | `/api/batches` | Yes | ADMIN | Create onboarding batch |
+| GET | `/api/batches` | Yes | ADMIN, MANAGER | Get all batches |
+| GET | `/api/batches/{id}` | Yes | ADMIN, MANAGER | Get batch by ID |
+| DELETE | `/api/batches/{id}` | Yes | ADMIN | Delete batch |
+| POST | `/api/tasks` | Yes | ADMIN, MANAGER | Create and assign task |
+| GET | `/api/tasks` | Yes | ADMIN, MANAGER | Get all tasks |
+| GET | `/api/tasks/{id}` | Yes | All roles | Get task by ID |
+| PATCH | `/api/tasks/{id}/status` | Yes | MANAGER, EMPLOYEE | Update task status |
+| DELETE | `/api/tasks/{id}` | Yes | ADMIN, MANAGER | Delete task |
+| GET | `/api/tasks/overdue` | Yes | ADMIN, MANAGER | Tasks past due, not DONE |
 
 ---
 
 ## Project structure
 
-```
+### Backend
+
 src/main/java/com/smarthire/
 ├── controller/
-│   ├── AuthController.java
-│   ├── BatchController.java
-│   └── TaskController.java
+│ ├── AuthController.java
+│ ├── BatchController.java
+│ └── TaskController.java
 ├── service/
-│   ├── AuthService.java
-│   ├── BatchService.java
-│   └── TaskService.java
+│ ├── AuthService.java
+│ ├── BatchService.java
+│ └── TaskService.java
 ├── repository/
-│   ├── UserRepository.java
-│   ├── BatchRepository.java
-│   └── TaskRepository.java
+│ ├── UserRepository.java
+│ ├── BatchRepository.java
+│ └── TaskRepository.java
 ├── model/
-│   ├── User.java
-│   ├── OnboardingBatch.java
-│   ├── Task.java
-│   ├── Role.java
-│   └── TaskStatus.java
+│ ├── User.java
+│ ├── OnboardingBatch.java
+│ ├── Task.java
+│ ├── Role.java (ADMIN, MANAGER, EMPLOYEE)
+│ └── TaskStatus.java (PENDING, IN_PROGRESS, DONE)
 ├── dto/
-│   ├── RegisterRequest.java
-│   ├── LoginRequest.java
-│   ├── AuthResponse.java
-│   ├── BatchRequest.java
-│   ├── BatchResponse.java
-│   ├── TaskRequest.java
-│   └── TaskResponse.java
+│ ├── RegisterRequest.java LoginRequest.java AuthResponse.java
+│ ├── BatchRequest.java BatchResponse.java
+│ └── TaskRequest.java TaskResponse.java
 ├── security/
-│   ├── JwtUtil.java
-│   ├── JwtAuthenticationFilter.java
-│   ├── CustomUserDetailsService.java
-│   └── SecurityConfig.java
+│ ├── JwtUtil.java
+│ ├── JwtAuthenticationFilter.java
+│ ├── CustomUserDetailsService.java
+│ └── SecurityConfig.java
 └── exception/
-    ├── ResourceNotFoundException.java
-    ├── UnauthorizedAccessException.java
-    ├── GlobalExceptionHandler.java
-    └── ErrorResponse.java
-```
+├── ResourceNotFoundException.java
+├── UnauthorizedAccessException.java
+├── GlobalExceptionHandler.java
+└── ErrorResponse.java
+
+
+### Frontend
+
+smarthire-frontend/src/
+├── api/
+│ └── axios.js ← configured instance + interceptors
+├── context/
+│ └── AuthContext.jsx ← JWT state, login(), logout()
+├── components/
+│ └── PrivateRoute.jsx ← redirects unauthenticated users
+└── pages/
+├── Login.jsx
+├── Dashboard.jsx
+├── Batches.jsx
+└── Tasks.jsx
+
+
 ---
 
 ## Getting started
 
+### Backend (local)
+
 **Prerequisites:** Java 17, Maven
 
-1. Clone the repository
 ```bash
 git clone https://github.com/VinayakTiwari7/smarthire.git
 cd smarthire
-```
-
-2. The project runs on H2 in-memory database by default — no MySQL setup needed for local dev
-
-3. Run the application
-```bash
 ./mvnw spring-boot:run
 ```
 
-4. API is available at `http://localhost:8080`
+Runs on H2 in-memory database by default — no MySQL setup needed. API available at `http://localhost:8080`.
 
-5. Register a user first, then use the returned JWT token in the `Authorization: Bearer <token>` header for all subsequent requests
+### Frontend (local)
+
+**Prerequisites:** Node 18+
+
+```bash
+git clone https://github.com/VinayakTiwari7/smarthire-frontend.git
+cd smarthire-frontend
+npm install
+npm run dev
+```
+
+Create `.env` in the project root:
+
+VITE_API_URL=https://smarthire-production-9543.up.railway.app
+
+
+Frontend available at `http://localhost:5173`.
 
 ---
 
 ## Environment variables
 
-| Variable | Description | Example |
-|---|---|---|
-| `jwt.secret` | Base64-encoded secret key (min 256-bit) | `5A7134743777217A25...` |
-| `jwt.expiration` | Token expiry in milliseconds | `86400000` (24h) |
-| `MYSQL_URL` | MySQL connection URL (prod only) | `jdbc:mysql://host:3306/smarthire` |
-| `MYSQL_USER` | MySQL username (prod only) | `root` |
-| `MYSQL_PASSWORD` | MySQL password (prod only) | `yourpassword` |
+### Backend (Railway)
+| Variable | Description |
+|---|---|
+| `SPRING_PROFILES_ACTIVE` | Set to `prod` on Railway |
+| `JWT_SECRET` | Base64-encoded secret key (min 256-bit) |
+| `JWT_EXPIRATION` | Token expiry in ms (`86400000` = 24h) |
+| `MYSQL_URL` | Injected by Railway MySQL plugin |
+| `MYSQL_USER` | Injected by Railway MySQL plugin |
+| `MYSQL_PASSWORD` | Injected by Railway MySQL plugin |
+
+### Frontend (Vercel)
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Railway backend base URL |
 
 ---
 
-## Live deployment
+## Key features
 
-**Base URL:** https://smarthire-production-9543.up.railway.app
-
-Deployed on Railway.app with MySQL. All endpoints live and tested.
+- JWT authentication — stateless, token verified on every request by `JwtAuthenticationFilter`
+- Three-tier RBAC — `ADMIN / MANAGER / EMPLOYEE` enforced via `@PreAuthorize` on every endpoint
+- Custom JPQL overdue query — `GET /api/tasks/overdue` finds tasks past due date with status ≠ DONE
+- Dev/prod profile separation — H2 locally, MySQL on Railway, zero config change needed
+- Role-aware React UI — create/delete buttons visible only to authorised roles
+- Overdue task highlighting — red left border on tasks past due in the Tasks table
+- Client-side status filter — filter tasks by PENDING / IN_PROGRESS / DONE without API calls
+- GlobalExceptionHandler — consistent JSON error envelope (`timestamp, status, message, path`) for all error types
 
 ---
 
@@ -160,3 +235,4 @@ Deployed on Railway.app with MySQL. All endpoints live and tested.
 **Vinayak Tiwari**
 - GitHub: [VinayakTiwari7](https://github.com/VinayakTiwari7)
 - Portfolio: [portfolio-mu-swart-wruiirtba2.vercel.app](https://portfolio-mu-swart-wruiirtba2.vercel.app)
+- Backend repo: [github.com/VinayakTiwari7/smarthire](https://github.com/VinayakTiwari7/smarthire)
