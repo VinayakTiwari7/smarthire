@@ -10,7 +10,7 @@ A full-stack employee onboarding platform with a Spring Boot REST API backend an
 
 | Service | URL |
 |---|---|
-| Frontend | https://smarthire-frontend.vercel.app *(deploying)* |
+| Frontend | https://smarthire-frontend-sooty.vercel.app |
 | Backend API | https://smarthire-production-9543.up.railway.app |
 
 ---
