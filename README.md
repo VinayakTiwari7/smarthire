@@ -110,93 +110,61 @@ PrivateRoute → redirects to /login if unauthenticated
 ## Project structure
 
 ### Backend
-
+```
 src/main/java/com/smarthire/
 ├── controller/
-│ ├── AuthController.java
-│ ├── BatchController.java
-│ └── TaskController.java
+│   ├── AuthController.java
+│   ├── BatchController.java
+│   └── TaskController.java
 ├── service/
-│ ├── AuthService.java
-│ ├── BatchService.java
-│ └── TaskService.java
+│   ├── AuthService.java
+│   ├── BatchService.java
+│   └── TaskService.java
 ├── repository/
-│ ├── UserRepository.java
-│ ├── BatchRepository.java
-│ └── TaskRepository.java
+│   ├── UserRepository.java
+│   ├── BatchRepository.java
+│   └── TaskRepository.java
 ├── model/
-│ ├── User.java
-│ ├── OnboardingBatch.java
-│ ├── Task.java
-│ ├── Role.java (ADMIN, MANAGER, EMPLOYEE)
-│ └── TaskStatus.java (PENDING, IN_PROGRESS, DONE)
+│   ├── User.java
+│   ├── OnboardingBatch.java
+│   ├── Task.java
+│   ├── Role.java
+│   └── TaskStatus.java
 ├── dto/
-│ ├── RegisterRequest.java LoginRequest.java AuthResponse.java
-│ ├── BatchRequest.java BatchResponse.java
-│ └── TaskRequest.java TaskResponse.java
+│   ├── RegisterRequest.java
+│   ├── LoginRequest.java
+│   ├── AuthResponse.java
+│   ├── BatchRequest.java
+│   ├── BatchResponse.java
+│   ├── TaskRequest.java
+│   └── TaskResponse.java
 ├── security/
-│ ├── JwtUtil.java
-│ ├── JwtAuthenticationFilter.java
-│ ├── CustomUserDetailsService.java
-│ └── SecurityConfig.java
+│   ├── JwtUtil.java
+│   ├── JwtAuthenticationFilter.java
+│   ├── CustomUserDetailsService.java
+│   └── SecurityConfig.java
 └── exception/
-├── ResourceNotFoundException.java
-├── UnauthorizedAccessException.java
-├── GlobalExceptionHandler.java
-└── ErrorResponse.java
-
+    ├── ResourceNotFoundException.java
+    ├── UnauthorizedAccessException.java
+    ├── GlobalExceptionHandler.java
+    └── ErrorResponse.java
+```
 
 ### Frontend
-
+```
 smarthire-frontend/src/
 ├── api/
-│ └── axios.js ← configured instance + interceptors
+│   └── axios.js
 ├── context/
-│ └── AuthContext.jsx ← JWT state, login(), logout()
+│   └── AuthContext.jsx
 ├── components/
-│ └── PrivateRoute.jsx ← redirects unauthenticated users
+│   └── PrivateRoute.jsx
 └── pages/
-├── Login.jsx
-├── Dashboard.jsx
-├── Batches.jsx
-└── Tasks.jsx
-
-
----
-
-## Getting started
-
-### Backend (local)
-
-**Prerequisites:** Java 17, Maven
-
-```bash
-git clone https://github.com/VinayakTiwari7/smarthire.git
-cd smarthire
-./mvnw spring-boot:run
+    ├── Login.jsx
+    ├── Dashboard.jsx
+    ├── Batches.jsx
+    └── Tasks.jsx
 ```
-
-Runs on H2 in-memory database by default — no MySQL setup needed. API available at `http://localhost:8080`.
-
-### Frontend (local)
-
-**Prerequisites:** Node 18+
-
-```bash
-git clone https://github.com/VinayakTiwari7/smarthire-frontend.git
-cd smarthire-frontend
-npm install
-npm run dev
-```
-
-Create `.env` in the project root:
-
-VITE_API_URL=https://smarthire-production-9543.up.railway.app
-
-
-Frontend available at `http://localhost:5173`.
-
----
 
 ## Environment variables
 
