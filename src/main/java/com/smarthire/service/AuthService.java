@@ -1,5 +1,6 @@
 package com.smarthire.service;
 
+import com.smarthire.exception.DuplicateResourceException;
 import com.smarthire.dto.AuthResponse;
 import com.smarthire.dto.LoginRequest;
 import com.smarthire.dto.RegisterRequest;
@@ -23,7 +24,7 @@ public class AuthService {
 
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.findByEmail(request.email()).isPresent()) {
-            throw new RuntimeException("Email already registered: " + request.email());
+            throw new DuplicateResourceException("Email already registered: " + request.email());
         }
 
         User user = User.builder()
